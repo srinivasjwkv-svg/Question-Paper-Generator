@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TrueBits – Government Style Question Paper Generator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ================= ACTIVATION SCREEN (FIRST TIME / AFTER EXPIRY) ================= -->
+    <div id="activationOverlay" class="activation-overlay">
+        <div class="activation-box">
+            <div class="activation-title">🔐 TrueBits – Activation Required</div>
+            <p class="activation-subtitle">
+                Enter your activation code to enable 1-year subscription for this device.
+            </p>
+
+            <label for="activationKeyInput">Activation Code</label>
+            <input
+                id="activationKeyInput"
+                type="password"
+                maxlength="16"
+                autocomplete="off"
+                placeholder="Enter 16-digit Activation Code"
+            />
+
+            <button id="activationSubmitBtn" class="btn btn-primary activation-btn">
+                ✅ Activate
+            </button>
+
+            <div id="activationMessage" class="activation-message"></div>
+
+            <div class="activation-footer">
+                If you face any issue, please contact:
+                <br>
+                <strong>TrueBits Admin – SRINIVAS K V</strong><br>
+                📞 +91 9036301914
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MAIN APP ================= -->
+    <div id="appRoot" class="app-root hidden">
+        <div class="main-container">
+            <!-- LEFT PANEL - CONTROLS -->
+            <div class="left-panel">
+                <div class="panel-title">📋 Question Paper Builder</div>
+
+                <!-- TEMPLATE SELECTOR -->
+                <div class="settings-box">
+                    <div class="settings-box-title">📄 Choose Template</div>
+                    <select id="templateSelector" onchange="loadTemplate()" class="template-select">
+                        <option value="">-- Select Template --</option>
+                        <option value="annual">Annual Examination</option>
+                        <option value="midterm">Mid-Term / Unit Test</option>
+                        <option value="quarterly">Quarterly Examination</option>
+                        <option value="halfyearly">Half-Yearly Examination</option>
+                        <option value="practical">Practical Theory Support</option>
+                        <option value="internal">Internal Assessment Test</option>
+                        <option value="monthly">Monthly MCQ Test</option>
+                        <option value="language">Language Paper</option>
+                        <option value="maths">Mathematics Paper</option>
+                        <option value="science">Science Paper</option>
+                        <option value="social">Social Science Paper</option>
+                        <option value="blueprint">Blueprint-Based Paper</option>
+                        <option value="objective">Objective-Only Paper</option>
+                        <option value="descriptive">Descriptive-Only Paper</option>
+                        <option value="assignment">Project / Assignment Sheet</option>
+                    </select>
+                </div>
+
+                <!-- Language Selector -->
+                <div class="language-selector">
+                    <button class="lang-btn active" onclick="changeLanguage('en', this)">English</button>
+                    <button class="lang-btn" onclick="changeLanguage('hi', this)">हिंदी</button>
+                    <button class="lang-btn" onclick="changeLanguage('ka', this)">ಕನ್ನಡ</button>
+                    <button class="lang-btn" onclick="changeLanguage('ta', this)">தமிழ்</button>
+                    <button class="lang-btn" onclick="changeLanguage('te', this)">తెలుగు</button>
+                </div>
+
+                <div class="info-box">
+                    💡 Government Style Format | Fully Customizable | Karnataka Standards
+                </div>
+
+                <!-- SCHOOL DETAILS -->
+                <div class="settings-box">
+                    <div class="settings-box-title">🏫 School Details</div>
+
+                    <div class="form-group">
+                        <label>School/College Name *</label>
+                        <input type="text" id="schoolName" placeholder="Enter institution name"
+                               value="ABC Public School, Bangalore">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Board/Curriculum *</label>
+                        <select id="board">
+                            <option value="KARNATAKA BOARD">Karnataka Board (KSEAB)</option>
+                            <option value="CBSE">CBSE</option>
+                            <option value="ICSE">ICSE</option>
+                            <option value="STATE BOARD">State Board</option>
+                        </select>
+                    </div>
+
+                    <div class="column-2">
+                        <div class="form-group">
+                            <label>Class/Grade *</label>
+                            <input type="text" id="classLevel" placeholder="X, XI, XII, etc" value="X">
+                        </div>
+                        <div class="form-group">
+                            <label>Subject *</label>
+                            <input type="text" id="subject" placeholder="e.g., Mathematics" value="Mathematics">
+                        </div>
+                    </div>
+
+                    <div class="column-2">
+                        <div class="form-group">
+                            <label>Date of Exam</label>
+                            <input type="text" id="examDate" placeholder="DD-MM-YYYY" value="">
+                        </div>
+                        <div class="form-group">
+                            <label>Duration (Minutes)</label>
+                            <input type="number" id="duration" placeholder="180" value="180">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Teacher Name</label>
+                        <input type="text" id="teacherName" placeholder="Enter your name" value="">
+                    </div>
+                </div>
+
+                <!-- PAGE SETUP (A4, A5, etc.) -->
+                <div class="settings-box">
+                    <div class="settings-box-title">📐 Page Setup (Preview)</div>
+
+                    <div class="form-group">
+                        <label>Paper Size</label>
+                        <select id="pageSizeSelect">
+                            <option value="A4">A4 (210 × 297 mm)</option>
+                            <option value="A5">A5 (148 × 210 mm)</option>
+                            <option value="A3">A3 (297 × 420 mm)</option>
+                            <option value="Letter">Letter (216 × 279 mm)</option>
+                            <option value="Legal">Legal (216 × 356 mm)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Orientation</label>
+                        <select id="pageOrientationSelect">
+                            <option value="portrait">Portrait</option>
+                            <option value="landscape">Landscape</option>
+                        </select>
+                    </div>
+
+                    <div class="column-2">
+                        <div class="form-group">
+                            <label>Top Margin (mm)</label>
+                            <input type="number" id="marginTopInput" value="15">
+                        </div>
+                        <div class="form-group">
+                            <label>Bottom Margin (mm)</label>
+                            <input type="number" id="marginBottomInput" value="15">
+                        </div>
+                    </div>
+
+                    <div class="column-2">
+                        <div class="form-group">
+                            <label>Left Margin (mm)</label>
+                            <input type="number" id="marginLeftInput" value="15">
+                        </div>
+                        <div class="form-group">
+                            <label>Right Margin (mm)</label>
+                            <input type="number" id="marginRightInput" value="15">
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary btn-sm" onclick="applyPageSetup()">Apply</button>
+                        <button class="btn btn-secondary btn-sm" onclick="resetPageSetup()">Reset</button>
+                    </div>
+                </div>
+
+                <!-- EXAM INSTRUCTIONS -->
+                <div class="settings-box">
+                    <div class="settings-box-title">📝 Instructions</div>
+
+                    <div class="form-group">
+                        <label>Custom Instructions</label>
+                        <textarea id="instructions" placeholder="Enter exam instructions...">1. Answer all questions
+2. Use blue or black pen only
+3. Rough work can be done on the question paper itself
+4. Submit the answer sheet within the given time</textarea>
+                    </div>
+                </div>
+
+                <!-- ADD QUESTIONS SECTION -->
+                <div class="settings-box">
+                    <div class="settings-box-title">❓ Add Questions</div>
+
+                    <button class="btn btn-success add-question-btn" onclick="addQuestion()">+ Add Question</button>
+                    <div id="questionsContainer"></div>
+
+                    <button class="btn btn-secondary full-width-btn" onclick="clearAllQuestions()">
+                        🗑️ Clear All Questions
+                    </button>
+                </div>
+
+                <!-- ACTION BUTTONS -->
+                <div class="btn-group" style="margin-top: 20px;">
+                    <button class="btn btn-primary" onclick="generatePaper()">✓ Generate Paper</button>
+                    <button class="btn btn-secondary" onclick="loadSamplePaper()">📥 Load Sample</button>
+                </div>
+
+                <button class="btn btn-secondary full-width-btn" onclick="downloadJSON()">💾 Save Data</button>
+                <button class="btn btn-secondary full-width-btn"
+                        onclick="document.getElementById('fileInput').click()">📂 Load Data</button>
+                <input type="file" id="fileInput" accept=".json" style="display: none;" onchange="loadJSON(event)">
+            </div>
+
+            <!-- RIGHT PANEL - PREVIEW -->
+            <div class="right-panel">
+                <div id="previewWrapper" class="preview-wrapper">
+                    <div id="previewContent" class="preview-area">
+                        <div class="empty-state">
+                            <div style="font-size: 48px; margin-bottom: 10px;">📄</div>
+                            <div>Your Question Paper will appear here</div>
+                            <div style="font-size: 12px; color: #ccc; margin-top: 10px;">
+                                Add questions and click "Generate Paper"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-primary print-btn" onclick="window.print()">🖨️ Print / Export as PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
